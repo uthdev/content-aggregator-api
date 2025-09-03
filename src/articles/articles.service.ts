@@ -93,4 +93,8 @@ export class ArticlesService {
     await article.save();
     return { message: 'Article deleted successfully' };
   }
+
+  async findByIdForValidation(id: string) {
+    return this.articleModel.findOne({ _id: id, isDeleted: { $ne: true } }).lean().exec();
+  }
 }

@@ -1,34 +1,19 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { InteractionsService } from './interactions.service';
 import { CreateInteractionDto } from './dto/create-interaction.dto';
-import { UpdateInteractionDto } from './dto/update-interaction.dto';
 
+@ApiTags('interactions')
 @Controller('interactions')
 export class InteractionsController {
   constructor(private readonly interactionsService: InteractionsService) {}
 
   @Post()
-  create(@Body() createInteractionDto: CreateInteractionDto) {
-    return this.interactionsService.create(createInteractionDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.interactionsService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.interactionsService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateInteractionDto: UpdateInteractionDto) {
-    return this.interactionsService.update(+id, updateInteractionDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.interactionsService.remove(+id);
+  @ApiOperation({ summary: 'Record user interaction with article' })
+  @ApiResponse({ status: 201, description: 'Interaction recorded successfully' })
+  @ApiResponse({ status: 404, description: 'User or article not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
+  async record(@Body() dto: CreateInteractionDto) {
+    return this.interactionsService.record(dto);
   }
 }

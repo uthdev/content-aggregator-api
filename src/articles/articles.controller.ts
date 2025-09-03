@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Put, Delete, Query } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { ArticlesService } from './articles.service';
 import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
@@ -28,6 +28,7 @@ export class ArticlesController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get article by ID' })
+  @ApiParam({ name: 'id', description: 'MongoDB ObjectId of the article', example: '507f1f77bcf86cd799439011' })
   @ApiResponse({ status: 200, description: 'Article found' })
   @ApiResponse({ status: 404, description: 'Article not found' })
   @ApiResponse({ status: 400, description: 'Invalid article ID format' })
@@ -37,6 +38,7 @@ export class ArticlesController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update article by ID' })
+  @ApiParam({ name: 'id', description: 'MongoDB ObjectId of the article', example: '507f1f77bcf86cd799439011' })
   @ApiResponse({ status: 200, description: 'Article updated successfully' })
   @ApiResponse({ status: 404, description: 'Article not found' })
   @ApiResponse({ status: 400, description: 'Invalid input data or article ID format' })
@@ -46,6 +48,7 @@ export class ArticlesController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Soft delete article by ID' })
+  @ApiParam({ name: 'id', description: 'MongoDB ObjectId of the article', example: '507f1f77bcf86cd799439011' })
   @ApiResponse({ status: 200, description: 'Article deleted successfully' })
   @ApiResponse({ status: 404, description: 'Article not found' })
   @ApiResponse({ status: 400, description: 'Invalid article ID format' })
