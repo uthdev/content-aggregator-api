@@ -14,6 +14,8 @@ async function bootstrap() {
     transformOptions: { enableImplicitConversion: true },
   }));
 
+  app.setGlobalPrefix('api/v1');
+
   const config = new DocumentBuilder()
     .setTitle('Smart Content Aggregator')
     .setDescription('A content aggregator service with AI-powered features')
@@ -21,11 +23,9 @@ async function bootstrap() {
     .build();
   
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, document);
-
-  app.setGlobalPrefix('/api/v1')
+  SwaggerModule.setup('api-docs', app, document);
   await app.listen(process.env.PORT ?? 3000);
-  console.log('Application is running on: http://localhost:3000');
-  console.log('Swagger documentation: http://localhost:3000/api');
+  console.log('Application is running on: http://localhost:3000/api/v1');
+  console.log('Swagger documentation: http://localhost:3000/api-docs');
 }
 bootstrap();

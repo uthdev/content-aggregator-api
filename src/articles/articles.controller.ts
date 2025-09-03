@@ -1,34 +1,36 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ArticlesService } from './articles.service';
 import { CreateArticleDto } from './dto/create-article.dto';
-import { UpdateArticleDto } from './dto/update-article.dto';
+import { ListArticlesDto } from './dto/list-articles.dto';
+import { GetArticleDto } from './dto/get-article.dto';
 
+@ApiTags('articles')
 @Controller('articles')
 export class ArticlesController {
   constructor(private readonly articlesService: ArticlesService) {}
 
   @Post()
-  create(@Body() createArticleDto: CreateArticleDto) {
-    return this.articlesService.create(createArticleDto);
+  @ApiOperation({ summary: 'Create a new article' })
+  @ApiResponse({ status: 201, description: 'Article created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
+  async create(@Body() dto: CreateArticleDto) {
+    return this.articlesService.create(dto);
   }
 
   @Get()
-  findAll() {
-    return this.articlesService.findAll();
+  @ApiOperation({ summary: 'Get paginated list of articles' })
+  @ApiResponse({ status: 200, description: 'Articles retrieved successfully' })
+  async findAll(@Query() query: ListArticlesDto) {
+    return this.articlesService.findAll(query);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.articlesService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateArticleDto: UpdateArticleDto) {
-    return this.articlesService.update(+id, updateArticleDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.articlesService.remove(+id);
+  @ApiOperation({ summary: 'Get article by ID' })
+  @ApiResponse({ status: 200, description: 'Article found' })
+  @ApiResponse({ status: 404, description: 'Article not found' })
+  @ApiResponse({ status: 400, description: 'Invalid article ID format' })
+  async findOne(@Param() params: GetArticleDto) {
+    return this.articlesService.findOne(params.id);
   }
 }

@@ -1,4 +1,3 @@
-// src/config/env.validation.ts
 import { plainToInstance } from 'class-transformer';
 import {
   IsEnum,
@@ -8,12 +7,7 @@ import {
   IsString,
   validateSync,
 } from 'class-validator';
-
-enum AiProvider {
-  OPENAI = 'openai',
-  HUGGINGFACE = 'huggingface',
-  EXTRACTIVE = 'extractive',
-}
+import { AiProvider } from '../common/enums/ai-provider.enum';
 
 class EnvironmentVariables {
   @IsInt()
@@ -33,7 +27,11 @@ class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  AI_API_KEY?: string;
+  OPENAI_API_KEY?: string;
+
+  @IsString()
+  @IsOptional()
+  HUGGINGFACE_API_KEY?: string;
 }
 
 export function validateEnvironmentVariables(
