@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Delete, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ArticlesService } from './articles.service';
 import { CreateArticleDto } from './dto/create-article.dto';
+import { UpdateArticleDto } from './dto/update-article.dto';
 import { ListArticlesDto } from './dto/list-articles.dto';
 import { GetArticleDto } from './dto/get-article.dto';
 
@@ -32,5 +33,23 @@ export class ArticlesController {
   @ApiResponse({ status: 400, description: 'Invalid article ID format' })
   async findOne(@Param() params: GetArticleDto) {
     return this.articlesService.findOne(params.id);
+  }
+
+  @Put(':id')
+  @ApiOperation({ summary: 'Update article by ID' })
+  @ApiResponse({ status: 200, description: 'Article updated successfully' })
+  @ApiResponse({ status: 404, description: 'Article not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input data or article ID format' })
+  async update(@Param() params: GetArticleDto, @Body() dto: UpdateArticleDto) {
+    return this.articlesService.update(params.id, dto);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Soft delete article by ID' })
+  @ApiResponse({ status: 200, description: 'Article deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Article not found' })
+  @ApiResponse({ status: 400, description: 'Invalid article ID format' })
+  async remove(@Param() params: GetArticleDto) {
+    return this.articlesService.remove(params.id);
   }
 }

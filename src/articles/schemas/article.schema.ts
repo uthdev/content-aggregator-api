@@ -19,6 +19,9 @@ export class Article {
 
   @Prop({ type: [String], default: [] })
   tags?: string[];
+
+  @Prop({ default: false, index: true })
+  isDeleted?: boolean;
 }
 
 export const ArticleSchema = SchemaFactory.createForClass(Article);
